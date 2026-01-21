@@ -55,3 +55,30 @@ export async function wakeDevice(id: number): Promise<WakeResult> {
   });
   return handleResponse<WakeResult>(response);
 }
+
+// Deploy API
+export interface GitStatus {
+  currentCommit: string;
+  branch: string;
+  hasUpdates: boolean;
+  remoteCommit?: string;
+}
+
+export interface DeployResult {
+  success: boolean;
+  message: string;
+  output?: string;
+  error?: string;
+}
+
+export async function fetchGitStatus(): Promise<GitStatus> {
+  const response = await fetch(`${API_BASE}/deploy/status`);
+  return handleResponse<GitStatus>(response);
+}
+
+export async function triggerDeploy(): Promise<DeployResult> {
+  const response = await fetch(`${API_BASE}/deploy/update`, {
+    method: 'POST',
+  });
+  return handleResponse<DeployResult>(response);
+}

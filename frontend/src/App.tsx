@@ -3,6 +3,7 @@ import { useDevices } from './hooks/useDevices';
 import { DeviceList } from './components/DeviceList';
 import { DeviceForm } from './components/DeviceForm';
 import { Toast, ToastType } from './components/Toast';
+import { UpdateButton } from './components/UpdateButton';
 import { Device, CreateDeviceDto } from './types/device';
 
 interface ToastState {
@@ -88,12 +89,15 @@ function App() {
               <span>⛩️</span>
               <span>Uzume</span>
             </h1>
-            <button
-              onClick={handleAddClick}
-              className="px-4 py-2 bg-white text-red-600 rounded-lg font-medium hover:bg-red-50 transition-colors"
-            >
-              + デバイス追加
-            </button>
+            <div className="flex items-center gap-3">
+              <UpdateButton onMessage={showToast} />
+              <button
+                onClick={handleAddClick}
+                className="px-4 py-2 bg-white text-red-600 rounded-lg font-medium hover:bg-red-50 transition-colors"
+              >
+                + デバイス追加
+              </button>
+            </div>
           </div>
         </div>
       </header>

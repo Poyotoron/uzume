@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import { initDatabase } from './services/database';
 import devicesRouter from './routes/devices';
+import deployRouter from './routes/deploy';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 
@@ -14,6 +15,7 @@ app.use(express.json());
 
 // API routes
 app.use('/api/devices', devicesRouter);
+app.use('/api/deploy', deployRouter);
 
 // Serve static files from frontend build (production)
 const frontendPath = path.join(__dirname, '../../frontend/dist');
@@ -40,5 +42,7 @@ app.listen(PORT, () => {
   - PUT    /api/devices/:id      - Update device
   - DELETE /api/devices/:id      - Delete device
   - POST   /api/devices/:id/wake - Send WOL packet
+  - GET    /api/deploy/status    - Get git status
+  - POST   /api/deploy/update    - Trigger deploy
   `);
 });
